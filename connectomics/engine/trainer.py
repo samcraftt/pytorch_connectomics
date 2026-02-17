@@ -25,6 +25,8 @@ from ..data.dataset.build import _get_file_list
 from ..data.utils import build_blending_matrix, writeh5, read_pkl
 from ..data.utils import get_padsize, array_unpad
 
+from tqdm import trange
+
 
 class Trainer(TrainerBase):
     r"""Trainer class for supervised learning.
@@ -93,7 +95,7 @@ class Trainer(TrainerBase):
         """
         self.model.train()
 
-        for i in range(self.total_iter_nums):
+        for i in trange(self.total_iter_nums):
             iter_total = self.start_iter + i
             self.start_time = time.perf_counter()
             self.optimizer.zero_grad()
